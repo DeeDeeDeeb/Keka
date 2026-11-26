@@ -1,0 +1,23 @@
+### Happy path -> 201
+POST http://localhost:8000/items
+Content-Type: application/json
+
+{"name": "Pen", "quantity": 10, "price": 2.5}
+
+### Duplicate -> 409
+POST http://localhost:8000/items
+Content-Type: application/json
+
+{"name": "pen", "quantity": 1, "price": 1}
+
+### Bad input -> 400
+POST http://localhost:8000/items
+Content-Type: application/json
+
+{"name": "", "quantity": -1}
+
+### Get existing -> 200
+GET http://localhost:8000/items/1
+
+### Get missing -> 404
+GET http://localhost:8000/items/999
